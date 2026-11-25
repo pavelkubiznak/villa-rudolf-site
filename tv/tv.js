@@ -272,7 +272,7 @@
         return '<button class="f sbradek"><span class="sbnad">' + esc(nadpis) + '</span><span class="casy">' + casy.map(function (c) {
           var cls = '';
           if (st === 'jezdi') { if (sbMin(c) < ted) cls = 'pryc'; else if (prvni) { cls = 'dalsi'; prvni = false; } }
-          return '<i class="' + cls + '">' + esc(c) + (tecky && tecky.indexOf(c) >= 0 ? '<sup>•</sup>' : '') + '</i>';
+          return '<i class="' + cls + '">' + esc(c) + (tecky && tecky.indexOf(c) >= 0 ? '<em>•</em>' : '') + '</i>';
         }).join('') + '</span></button>';
       }
       function linka(cislo, barva, nazev, meta, telo) {
@@ -281,14 +281,14 @@
       }
       var stav = st === 'pred' ? sbText(t.sbPred) : st === 'jezdi' ? sbText(t.sbJezdi) : t.sbPo;
       var rady = 'https://www.skiresort.cz/' + (S.lang === 'cs' ? '' : S.lang + '/') + 'sluzby/skibus/';
-      return '<h1>' + esc(t.skibusTitul) + '</h1><p class="sub">' + esc(t.skibusSub) + '</p>' +
+      return '<h1>' + esc(t.skibusTitul) + '</h1><p class="sub sbsub">' + esc(t.skibusSub) + '</p>' +
         '<div class="kdy sbstav">' + ico('bus') + '<div><b>' + esc(stav) + '</b><p>' + esc(t.sbZmeny) + '</p></div></div>' +
         '<div class="karty k3">' + t.sbKarty.map(function (k) {
           return '<button class="f karta">' + ico(k[0]) + '<b>' + esc(k[1]) + '</b><p>' + esc(sbText(k[2])) + '</p></button>';
         }).join('') + '</div>' +
         linka('3', '#F2D200', t.sbL3, t.sbL3Meta,
           radek(t.sbL3Tam, SKIBUS.l3Tam, SKIBUS.l3TamMd) + radek(t.sbL3Zpet, SKIBUS.l3Zpet) +
-          '<p class="sbpozn"><sup>•</sup> ' + esc(t.sbTecka) + '</p>') +
+          '<p class="sbpozn"><em>•</em> ' + esc(t.sbTecka) + '</p>') +
         linka('1', '#E0234E', t.sbL1, t.sbL1Meta,
           radek(t.sbL1Primo, SKIBUS.l1Primo) + radek(t.sbL1Prestup, SKIBUS.l1Prestup) +
           radek(t.sbL1Zpet, SKIBUS.l1Zpet) + radek(t.sbL1Prom, SKIBUS.promSokolovna)) +
