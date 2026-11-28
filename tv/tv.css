@@ -199,4 +199,13 @@ h2 { font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; color: 
 .casy i.dalsi { background: var(--zluta); color: #1b1a12; }
 .casy i.dalsi em { color: #1b1a12; }
 .sbpozn { margin: .5rem 0 0 .2rem; color: var(--text-2); font-size: 1rem; }
+.sbmapa { display: grid; grid-template-columns: 30.5rem 1fr; gap: 1.6rem; margin-top: 1.6rem; align-items: start; }
+.sbmapa-obr { display: block; width: 100%; border-radius: 1rem; overflow: hidden; background: var(--bg); border: 1px solid var(--linka); }
+.sbmapa-obr.f:focus { transform: none; background: var(--bg); }
+.sbmapa-obr svg { display: block; width: 100%; height: auto; }
+.sbmapa-leg h2 { margin: .2rem 0 .8rem; font-size: 1.5rem; }
+.sbbod { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; width: 100%; padding: .9rem 1.2rem; border-radius: 1rem; background: var(--karta); margin-bottom: .6rem; }
+.sbbod svg { width: 2.2rem; height: 2.2rem; padding: .3rem; border-radius: 50%; background: var(--lc); color: #1b1a12; grid-row: span 2; }
+.sbbod b { font-size: 1.3rem; }
+.sbbod p { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--text-2); }
 .sbqrs { margin-top: 1.6rem; grid-template-columns: repeat(2, 14rem); }

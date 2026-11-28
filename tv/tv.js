@@ -275,6 +275,15 @@
           return '<i class="' + cls + '">' + esc(c) + (tecky && tecky.indexOf(c) >= 0 ? '<em>•</em>' : '') + '</i>';
         }).join('') + '</span></button>';
       }
+      function sbMapa(m) {
+        if (!window.SKIBUS_MAPA || !m) return '';
+        function bod(z, barva) {
+          return '<button class="f sbbod" style="--lc:' + barva + '">' + ico('bus') + '<b>' + esc(z[0]) + '</b><p>' + esc(z[1]) + '</p></button>';
+        }
+        return '<div class="sbmapa"><button class="f sbmapa-obr">' + window.SKIBUS_MAPA + '</button><div class="sbmapa-leg">' +
+          '<h2>' + esc(m.titul) + '</h2>' + bod(m.md, '#F2D200') + bod(m.sok, '#F2D200') + bod(m.prom, '#E0234E') +
+          '<p class="sbpozn">' + esc(m.legenda) + '</p></div></div>';
+      }
       function linka(cislo, barva, nazev, meta, telo) {
         return '<section class="sblinka" style="--lc:' + barva + '"><header><span class="cislo"><small>' + esc(t.sbLinka) + '</small>' + cislo + '</span>' +
           '<div><b>' + esc(nazev) + '</b><p>' + esc(meta) + '</p></div></header>' + telo + '</section>';
@@ -285,7 +294,7 @@
         '<div class="kdy sbstav">' + ico('bus') + '<div><b>' + esc(stav) + '</b><p>' + esc(t.sbZmeny) + '</p></div></div>' +
         '<div class="karty k3">' + t.sbKarty.map(function (k) {
           return '<button class="f karta">' + ico(k[0]) + '<b>' + esc(k[1]) + '</b><p>' + esc(sbText(k[2])) + '</p></button>';
-        }).join('') + '</div>' +
+        }).join('') + '</div>' + sbMapa(t.sbMapa) +
         linka('3', '#F2D200', t.sbL3, t.sbL3Meta,
           radek(t.sbL3Tam, SKIBUS.l3Tam, SKIBUS.l3TamMd) + radek(t.sbL3Zpet, SKIBUS.l3Zpet) +
           '<p class="sbpozn"><em>•</em> ' + esc(t.sbTecka) + '</p>') +

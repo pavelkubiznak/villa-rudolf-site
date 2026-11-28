@@ -112,6 +112,13 @@ window.VR_TEXTY = {
     sbLegenda: 'Šedě = už odjelo, zlatě = nejbližší spoj.',
     sbQrRady: 'Aktuální jízdní řády', sbQrRadySub: 'skiresort.cz',
     sbQrVideo: 'Cesta na zastávku', sbQrVideoSub: 'video, 4 min',
+    sbMapa: {
+      titul: 'Kde jsou zastávky',
+      md: ['Měšťanský dům', 'asi 4 min pěšky · linka 3, jen spoje s tečkou •'],
+      sok: ['Sokolovna', 'asi 6 min pěšky · všechny spoje linky 3 a linka 1 v 8:00. Nastupuje se na straně u řeky, protější zastávka je pro cestu zpět.'],
+      prom: ['hotel PROM', 'přestup na linku 1 do Pece · ze Sokolovny 2 min linkou 3, pěšky asi 13 min'],
+      legenda: 'Tečkovaně pěší cesta od vily, žlutě trasa linky 3.'
+    },
     sbDlazdicePred: 'jezdí od {od}', sbDlazdiceDalsi: 'zdarma · další v {cas}', sbDlazdice: 'zdarma, linky 3 a 1',
     offline: 'Bez internetu – zobrazuji uloženou verzi.'
   },
@@ -225,6 +232,13 @@ window.VR_TEXTY = {
     sbLegenda: 'Grau = bereits abgefahren, gold = nächste Verbindung.',
     sbQrRady: 'Aktuelle Fahrpläne', sbQrRadySub: 'skiresort.cz',
     sbQrVideo: 'Weg zur Haltestelle', sbQrVideoSub: 'Video, 4 Min.',
+    sbMapa: {
+      titul: 'Wo sind die Haltestellen',
+      md: ['Měšťanský dům', 'ca. 4 Min. zu Fuß · Linie 3, nur Verbindungen mit Punkt •'],
+      sok: ['Sokolovna', 'ca. 6 Min. zu Fuß · alle Verbindungen der Linie 3 und Linie 1 um 8:00. Einsteigen auf der Flussseite – die Haltestelle gegenüber ist für die Rückfahrt.'],
+      prom: ['hotel PROM', 'Umstieg in die Linie 1 nach Pec · ab Sokolovna 2 Min. mit Linie 3, zu Fuß ca. 13 Min.'],
+      legenda: 'Gepunktet: Fußweg von der Villa, gelb: Strecke der Linie 3.'
+    },
     sbDlazdicePred: 'fährt ab {od}', sbDlazdiceDalsi: 'kostenlos · nächster um {cas}', sbDlazdice: 'kostenlos, Linien 3 und 1',
     offline: 'Kein Internet – gespeicherte Version.'
   },
@@ -337,6 +351,13 @@ window.VR_TEXTY = {
     sbLegenda: 'Grey = already gone, gold = next bus.',
     sbQrRady: 'Current timetables', sbQrRadySub: 'skiresort.cz',
     sbQrVideo: 'Walk to the stop', sbQrVideoSub: 'video, 4 min',
+    sbMapa: {
+      titul: 'Where the stops are',
+      md: ['Měšťanský dům', 'about 4 min on foot · line 3, only buses marked with a dot •'],
+      sok: ['Sokolovna', 'about 6 min on foot · every line 3 bus, plus line 1 at 8:00. Board on the river side – the stop opposite is for the way back.'],
+      prom: ['hotel PROM', 'change to line 1 to Pec · 2 min from Sokolovna on line 3, about 13 min on foot'],
+      legenda: 'Dotted: walk from the villa, yellow: line 3 route.'
+    },
     sbDlazdicePred: 'runs from {od}', sbDlazdiceDalsi: 'free · next at {cas}', sbDlazdice: 'free, lines 3 and 1',
     offline: 'No internet – showing the saved version.'
   },
@@ -449,6 +470,13 @@ window.VR_TEXTY = {
     sbLegenda: 'Szare = już odjechał, złote = najbliższy kurs.',
     sbQrRady: 'Aktualne rozkłady', sbQrRadySub: 'skiresort.cz',
     sbQrVideo: 'Droga na przystanek', sbQrVideoSub: 'film, 4 min',
+    sbMapa: {
+      titul: 'Gdzie są przystanki',
+      md: ['Měšťanský dům', 'ok. 4 min pieszo · linia 3, tylko kursy oznaczone kropką •'],
+      sok: ['Sokolovna', 'ok. 6 min pieszo · wszystkie kursy linii 3 i linia 1 o 8:00. Wsiadajcie po stronie rzeki – przystanek naprzeciwko jest na drogę powrotną.'],
+      prom: ['hotel PROM', 'przesiadka na linię 1 do Pecu · z Sokolovny 2 min linią 3, pieszo ok. 13 min'],
+      legenda: 'Kropkami: droga pieszo od willi, na żółto: trasa linii 3.'
+    },
     sbDlazdicePred: 'kursuje od {od}', sbDlazdiceDalsi: 'bezpłatnie · następny o {cas}', sbDlazdice: 'bezpłatnie, linie 3 i 1',
     offline: 'Brak internetu – pokazuję zapisaną wersję.'
   }
