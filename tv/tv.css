@@ -173,3 +173,39 @@ h2 { font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; color: 
 .hint { position: absolute; right: 3.4rem; bottom: 1.1rem; font-size: .9rem; color: var(--text-3); }
 .toast { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); background: rgba(0, 0, 0, .7); padding: .6rem 1.2rem; border-radius: .6rem; font-size: 1rem; color: var(--text-2); }
 .toast[hidden] { display: none; }
+
+/* skibus */
+.sbstav { margin-bottom: 1.2rem; }
+.sbstav b { font-size: 1.3rem; }
+.sbstav p { margin: .25rem 0 0; color: var(--text-2); font-size: 1.05rem; line-height: 1.4; }
+.karty.k3 { grid-template-columns: repeat(3, 1fr); }
+.sblinka { margin-top: 1.6rem; border-left: .4rem solid var(--lc); padding-left: 1.3rem; }
+.sblinka header { display: flex; align-items: center; gap: 1.1rem; margin-bottom: .7rem; }
+.sblinka .cislo { flex: none; width: 4rem; height: 4rem; border-radius: .7rem; background: var(--lc); color: #1b1a12; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; line-height: 1; }
+.sblinka .cislo small { font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .15rem; }
+.sblinka header b { display: block; font-size: 1.5rem; }
+.sblinka header p { margin: .2rem 0 0; color: var(--text-2); font-size: 1.05rem; }
+.sbradek { display: block; width: 100%; padding: .7rem 1rem; border-radius: .9rem; background: var(--karta); margin-top: .5rem; }
+.sbnad { display: block; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--text-3); margin-bottom: .45rem; }
+.casy { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.casy i { font-style: normal; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: .15rem .55rem; border-radius: .45rem;
+  background: rgba(255, 253, 246, .06); min-width: 3.7rem; text-align: center; }
+.casy i { position: relative; }
+.casy i em { position: absolute; top: -.15rem; right: .12rem; font-style: normal; font-size: 1rem; line-height: 1; color: var(--zluta); }
+.sbpozn em { font-style: normal; color: var(--zluta); margin-right: .2rem; }
+.sbsub { max-width: 72rem; }
+.casy i.pryc { color: var(--text-3); background: none; }
+.casy i.dalsi { background: var(--zluta); color: #1b1a12; }
+.casy i.dalsi em { color: #1b1a12; }
+.sbpozn { margin: .5rem 0 0 .2rem; color: var(--text-2); font-size: 1rem; }
+.sbmapa { display: grid; grid-template-columns: 30.5rem 1fr; gap: 1.6rem; margin-top: 1.6rem; align-items: start; }
+.sbmapa-obr { display: block; width: 100%; border-radius: 1rem; overflow: hidden; background: var(--bg); border: 1px solid var(--linka); }
+.sbmapa-obr.f:focus { transform: none; background: var(--bg); }
+.sbmapa-obr svg { display: block; width: 100%; height: auto; }
+.sbmapa-leg h2 { margin: .2rem 0 .8rem; font-size: 1.5rem; }
+.sbbod { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; width: 100%; padding: .9rem 1.2rem; border-radius: 1rem; background: var(--karta); margin-bottom: .6rem; }
+.sbbod svg { width: 2.2rem; height: 2.2rem; padding: .3rem; border-radius: 50%; background: var(--lc); color: #1b1a12; grid-row: span 2; }
+.sbbod b { font-size: 1.3rem; }
+.sbbod p { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--text-2); }
+.sbqrs { margin-top: 1.6rem; grid-template-columns: repeat(2, 14rem); }

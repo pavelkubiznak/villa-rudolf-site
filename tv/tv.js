@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERZE = '2026-10-11d';
+  var VERZE = '2026-11-25a';
   var PORTAL = 'https://pavelkubiznak.github.io/villa-rudolf-portal/data/';
   var WEB = 'https://villarudolf.com/';
   /* QR v detailu výletu nevede rovnou na cizí mapu / web, ale přes villarudolf.com/k/ (k/index.html):
@@ -17,7 +17,7 @@
   /* Odkaz na aplikaci pro hosty z jiného repa — dokud je null, dlaždice se neukáže. */
   var APP_URL = null;
   var LANGS = ['cs', 'de', 'en', 'pl'];
-  var SEKCE = ['home', 'dum', 'sauna', 'bazen', 'vylety', 'pocasi', 'okoli', 'mobil'];
+  var SEKCE = ['home', 'dum', 'sauna', 'bazen', 'skibus', 'vylety', 'pocasi', 'okoli', 'mobil'];
   var NECINNOST_MS = 10 * 60 * 1000;   // po 10 min bez ovladače zpět na úvod (další host)
 
   var TX = window.VR_TEXTY, OK = window.VR_OKOLI;
@@ -66,6 +66,7 @@
       if (S.sec !== sec) return;
       pocitej('sekce', sec);
       if (sec === 'mobil') pocitej('qr_zobrazen', 'mobil');   // sekce „Do mobilu“ = dva QR kódy na web
+      if (sec === 'skibus') pocitej('qr_zobrazen', 'skibus'); // QR na jízdní řády a video
     }, POCITAT_PO_MS);
   }
 
@@ -107,8 +108,10 @@
     cart: '<path d="M4 6h2l2 10h10l2-7H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
     pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>',
     cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/>',
     fuel: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8l3 2v8a1.5 1.5 0 0 0 3 0V9l-3-3"/>'
   };
+  P.skibus = P.bus;
   function ico(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.home) + '</svg>'; }
 
   /* ---------------- datum, sezona, počasí ---------------- */
@@ -178,6 +181,50 @@
     catch (e) { return ''; }
   }
 
+  /* ---------------- skibus ----------------
+     Jízdní řády SkiResortu Černá hora – Pec, sezóna 2026/27, opsané 25. 11. 2026 z PDF na
+     skiresort.cz/sluzby/skibus (skiresort_skibusy_a4_2026_27_*.pdf). Ve Svobodě staví jen linky 3 a 1
+     (2 a 4 jezdí jinde). Zastávky u vily = Měšťanský dům a Sokolovna (video youtu.be/ZX8HJqZ1YBQ).
+     Linka 1 jede ze Svobody od hotelu PROM; ze Sokolovny tam doveze linka 3 (2 min).
+     Sekce se ukáže 60 dní před začátkem a po konci sezóny zmizí — na novou sezónu sem patří nové časy
+     (staré se hostům nesmí ukazovat). */
+  var SKIBUS = {
+    od: '2026-12-19', do: '2027-03-14', predemDni: 60,
+    video: 'https://youtu.be/ZX8HJqZ1YBQ',
+    l3Tam: ['7:36', '8:05', '8:13', '8:40', '9:10', '9:43', '10:20', '10:58', '11:35', '13:13', '13:55', '14:33', '15:11', '15:41', '16:13'],
+    l3TamMd: ['8:05', '9:10', '10:20', '13:55'],   // tyto spoje staví i u Měšťanského domu (o minutu dřív)
+    l3Zpet: ['8:18', '8:50', '9:23', '9:55', '10:34', '11:10', '12:17', '13:35', '14:15', '14:48', '15:23', '15:53', '16:30', '17:05', '17:20', '17:50'],
+    l1Primo: ['8:00'],                                // Sokolovna 8:00 → Pec, Javor 8:24
+    l1Prestup: ['8:40', '9:10', '9:43', '10:20', '10:58', '13:13', '13:55', '14:33', '15:11', '15:41'],   // linka 3 ze Sokolovny s návazností na linku 1 u PROM
+    l1Zpet: ['8:25', '9:10', '9:35', '10:25', '10:45', '11:30', '11:55', '12:40', '13:15', '13:55', '14:25', '14:36', '15:05', '15:31', '15:40', '16:10', '16:37', '17:20'],
+    promSokolovna: ['8:26', '8:59', '9:31', '10:04', '10:43', '11:19', '12:24', '13:42', '14:22', '14:57', '15:32', '16:02', '16:39', '17:10', '17:29', '17:57']
+  };
+  function sbDatum(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  /* 'skryto' | 'pred' | 'jezdi' | 'po' */
+  function skibusStav() {
+    var d = dnes(), od = sbDatum(SKIBUS.od), konec = sbDatum(SKIBUS.do), ukazat = new Date(od);
+    konec.setDate(konec.getDate() + 1); ukazat.setDate(ukazat.getDate() - SKIBUS.predemDni);
+    if (d < ukazat || d >= konec) return 'skryto';
+    return d < od ? 'pred' : 'jezdi';
+  }
+  function sbDen(s, kratce) {
+    var d = sbDatum(s), t = T();
+    if (kratce) return S.lang === 'en' ? d.getDate() + ' ' + t.mesice[d.getMonth()].slice(0, 3) : d.getDate() + '. ' + (d.getMonth() + 1) + '.';
+    return S.lang === 'en' || S.lang === 'pl' ? d.getDate() + ' ' + t.mesice[d.getMonth()] + ' ' + d.getFullYear()
+      : d.getDate() + '. ' + t.mesice[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function sbMin(c) { var p = c.split(':'); return +p[0] * 60 + +p[1]; }
+  function sbTed() { var d = dnes(); return d.getHours() * 60 + d.getMinutes(); }
+  function sbText(s) { return s.replace('{od}', sbDen(SKIBUS.od)).replace('{do}', sbDen(SKIBUS.do)); }
+  /* Další odjezd ze Sokolovny dnes (linka 3), jinak null. */
+  function sbDalsi() { var n = sbTed(), x = null; SKIBUS.l3Tam.forEach(function (c) { if (!x && sbMin(c) >= n) x = c; }); return x; }
+  function sbDlazdice() {
+    var t = T(), st = skibusStav();
+    if (st === 'pred') return t.sbDlazdicePred.replace('{od}', sbDen(SKIBUS.od, true));
+    var x = sbDalsi();
+    return x ? t.sbDlazdiceDalsi.replace('{cas}', x) : t.sbDlazdice;
+  }
+
   /* ---------------- sekce ---------------- */
   function karty(list) {
     return '<div class="karty">' + list.filter(function (k) { return k[2]; }).map(function (k) {
@@ -199,7 +246,9 @@
       return '<div class="hero"><div><h1>' + esc(t.vitejte) + '</h1><p class="sub">' + esc(t.vitejteSub) + '</p></div>' + wx + '</div>' +
         '<div class="rychle">' +
         '<button class="f" data-go="sauna">' + ico('sauna') + '<b>' + esc(t.menu.sauna) + '</b><span>' + esc(t.saunaKratce) + '</span></button>' +
-        '<button class="f" data-go="bazen">' + ico('bazen') + '<b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span></button>' +
+        (!bazenSezona(dnes()) && skibusStav() !== 'skryto'
+          ? '<button class="f" data-go="skibus">' + ico('bus') + '<b>' + esc(t.menu.skibus) + '</b><span>' + esc(sbDlazdice()) + '</span></button>'
+          : '<button class="f" data-go="bazen">' + ico('bazen') + '<b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span></button>') +
         '<button class="f" data-go="dum">' + ico('clock') + '<b>' + esc(t.odjezd) + '</b><span>' + esc(t.odjezdV) + '</span></button>' +
         '<button class="f" data-go="dum">' + ico('moon') + '<b>' + esc(t.klid) + '</b><span>' + esc(t.klidV) + '</span></button>' +
         '</div>' +
@@ -214,6 +263,49 @@
     bazen: function (t) {
       var mimo = !bazenSezona(dnes());
       return '<h1>' + esc(t.bazenTitul) + '</h1><p class="sub">' + esc(mimo ? t.bazenMimoText : t.bazenUvod) + '</p>' + karty(t.bazen) + riziko(t);
+    },
+    skibus: function (t) {
+      var st = skibusStav(), ted = sbTed();
+      /* Řádek s časy: v sezóně šedě, co už odjelo, zlatě nejbližší spoj. */
+      function radek(nadpis, casy, tecky) {
+        var prvni = true;
+        return '<button class="f sbradek"><span class="sbnad">' + esc(nadpis) + '</span><span class="casy">' + casy.map(function (c) {
+          var cls = '';
+          if (st === 'jezdi') { if (sbMin(c) < ted) cls = 'pryc'; else if (prvni) { cls = 'dalsi'; prvni = false; } }
+          return '<i class="' + cls + '">' + esc(c) + (tecky && tecky.indexOf(c) >= 0 ? '<em>•</em>' : '') + '</i>';
+        }).join('') + '</span></button>';
+      }
+      function sbMapa(m) {
+        if (!window.SKIBUS_MAPA || !m) return '';
+        function bod(z, barva) {
+          return '<button class="f sbbod" style="--lc:' + barva + '">' + ico('bus') + '<b>' + esc(z[0]) + '</b><p>' + esc(z[1]) + '</p></button>';
+        }
+        return '<div class="sbmapa"><button class="f sbmapa-obr">' + window.SKIBUS_MAPA + '</button><div class="sbmapa-leg">' +
+          '<h2>' + esc(m.titul) + '</h2>' + bod(m.md, '#F2D200') + bod(m.sok, '#F2D200') + bod(m.prom, '#E0234E') +
+          '<p class="sbpozn">' + esc(m.legenda) + '</p></div></div>';
+      }
+      function linka(cislo, barva, nazev, meta, telo) {
+        return '<section class="sblinka" style="--lc:' + barva + '"><header><span class="cislo"><small>' + esc(t.sbLinka) + '</small>' + cislo + '</span>' +
+          '<div><b>' + esc(nazev) + '</b><p>' + esc(meta) + '</p></div></header>' + telo + '</section>';
+      }
+      var stav = st === 'pred' ? sbText(t.sbPred) : st === 'jezdi' ? sbText(t.sbJezdi) : t.sbPo;
+      var rady = 'https://www.skiresort.cz/' + (S.lang === 'cs' ? '' : S.lang + '/') + 'sluzby/skibus/';
+      return '<h1>' + esc(t.skibusTitul) + '</h1><p class="sub sbsub">' + esc(t.skibusSub) + '</p>' +
+        '<div class="kdy sbstav">' + ico('bus') + '<div><b>' + esc(stav) + '</b><p>' + esc(t.sbZmeny) + '</p></div></div>' +
+        '<div class="karty k3">' + t.sbKarty.map(function (k) {
+          return '<button class="f karta">' + ico(k[0]) + '<b>' + esc(k[1]) + '</b><p>' + esc(sbText(k[2])) + '</p></button>';
+        }).join('') + '</div>' + sbMapa(t.sbMapa) +
+        linka('3', '#F2D200', t.sbL3, t.sbL3Meta,
+          radek(t.sbL3Tam, SKIBUS.l3Tam, SKIBUS.l3TamMd) + radek(t.sbL3Zpet, SKIBUS.l3Zpet) +
+          '<p class="sbpozn"><em>•</em> ' + esc(t.sbTecka) + '</p>') +
+        linka('1', '#E0234E', t.sbL1, t.sbL1Meta,
+          radek(t.sbL1Primo, SKIBUS.l1Primo) + radek(t.sbL1Prestup, SKIBUS.l1Prestup) +
+          radek(t.sbL1Zpet, SKIBUS.l1Zpet) + radek(t.sbL1Prom, SKIBUS.promSokolovna)) +
+        (st === 'jezdi' ? '<p class="pozn">' + esc(t.sbLegenda) + '</p>' : '') +
+        '<div class="qrs sbqrs">' +
+        '<button class="f qr">' + qrSvg(rady) + '<b>' + esc(t.sbQrRady) + '</b><span>' + esc(t.sbQrRadySub) + '</span></button>' +
+        '<button class="f qr">' + qrSvg(SKIBUS.video) + '<b>' + esc(t.sbQrVideo) + '</b><span>' + esc(t.sbQrVideoSub) + '</span></button>' +
+        '</div>';
     },
     vylety: function (t) {
       if (!S.trips) return '<h1>' + esc(t.vyletyTitul) + '</h1><p class="sub">…</p>';
@@ -264,7 +356,7 @@
   /* ---------------- vykreslení ---------------- */
   function renderSide() {
     var t = T();
-    $('menu').innerHTML = SEKCE.map(function (s) {
+    $('menu').innerHTML = SEKCE.filter(function (s) { return s !== 'skibus' || skibusStav() !== 'skryto'; }).map(function (s) {
       return '<li><button data-sec="' + s + '" class="' + (s === S.sec ? 'on' : '') + '">' + ico(s) + '<span>' + esc(t.menu[s]) + '</span></button></li>';
     }).join('');
     $('langs').innerHTML = LANGS.map(function (l) { return '<button data-lang="' + l + '" class="' + (l === S.lang ? 'on' : '') + '">' + l.toUpperCase() + '</button>'; }).join('');
