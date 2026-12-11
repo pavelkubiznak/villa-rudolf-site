@@ -28,7 +28,7 @@ Adresa: Luční 519, 542 24 Svoboda nad Úpou, Česko. GPS 50.6254, 15.8136.
 
 <!-- VOLNO:START — generuje tools/gen-jazyky.mjs z assets/volno.json (2× denně), ručně neupravovat -->
 ## Volné termíny
-Stav k 10. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezervačního kalendáře; uvádí jen termíny, do kterých se vejde minimální pobyt. První datum je příjezd, druhé odjezd. Termín vždy potvrzujeme osobně.
+Stav k 11. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezervačního kalendáře; uvádí jen termíny, do kterých se vejde minimální pobyt. První datum je příjezd, druhé odjezd. Termín vždy potvrzujeme osobně.
 
 - Vánoce 2026: obsazeno
 - Silvestr 2026/27: obsazeno
@@ -41,8 +41,7 @@ Stav k 10. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezer
 - 24. ledna – 30. ledna 2027 (6 nocí)
 - 27. února – 4. března 2027 (5 nocí)
 - 14. března – 26. března 2027 (12 nocí)
-- 28. března – 1. dubna 2027 (4 noci)
-- 4. dubna – 16. dubna 2027 (12 nocí)
+- 28. března – 16. dubna 2027 (19 nocí)
 - 18. dubna – 29. dubna 2027 (11 nocí)
 - 2. května – 5. května 2027 (3 noci)
 - 9. května – 14. května 2027 (5 nocí)
@@ -57,7 +56,7 @@ Stav k 10. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezer
 - 28. května 2028 a dál (kalendář je otevřený do 11. ledna 2029)
 
 ## Free dates
-As of 10 December 2026. The list updates automatically twice a day from the booking calendar and only shows dates long enough for the minimum stay. First date = arrival, second = departure. We always confirm your dates personally.
+As of 11 December 2026. The list updates automatically twice a day from the booking calendar and only shows dates long enough for the minimum stay. First date = arrival, second = departure. We always confirm your dates personally.
 
 - Christmas 2026: booked
 - New Year’s Eve 2026/27: booked
@@ -70,8 +69,7 @@ As of 10 December 2026. The list updates automatically twice a day from the book
 - 24 January – 30 January 2027 (6 nights)
 - 27 February – 4 March 2027 (5 nights)
 - 14 March – 26 March 2027 (12 nights)
-- 28 March – 1 April 2027 (4 nights)
-- 4 April – 16 April 2027 (12 nights)
+- 28 March – 16 April 2027 (19 nights)
 - 18 April – 29 April 2027 (11 nights)
 - 2 May – 5 May 2027 (3 nights)
 - 9 May – 14 May 2027 (5 nights)
