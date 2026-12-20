@@ -331,7 +331,7 @@ a Časté dotazy `/faq/` + `/<jazyk>/faq/`. Vyrábí je `node tools/gen-jazyky.m
   mají v patičce viditelné datum a v JSON-LD `dateModified`. Generátor ho posune jen při skutečné změně obsahu
   (`dosadDatum()`, test „jiný den bez změny“ v `test-jazyky.mjs`). V `llms.txt` a `de/llms.txt` je řádek
   „Aktualizováno …“ psaný ručně — přepsat při každé úpravě faktů; test hlídá, že není starší než `VR_REVIEWS.checkedAt`.
-- **Galerie a vzdálenosti pro AI (od 17. 10. 2026):** 79 fotek galerie je ve statickém HTML (kreslí je
+- **Galerie a vzdálenosti pro AI (od 17. 10. 2026):** 93 fotek galerie je ve statickém HTML (kreslí je
   `renderGallery()`), popisky v jazyce stránky z `GALLERY_ALT` v `site.js` — nová fotka v `GALLERY` potřebuje
   i překlad tam. Praktické info má sekci „Vzdálenosti od domu“ (čísla z text-villa-rudolf.md, homepage a `travelMin`
   v `trips.json`).
