@@ -381,7 +381,7 @@ function bloky(api, lang) {
   for (const it of api.buildMarqList()) pul.appendChild(api.buildMarqCard(it));
   return {
     'vr-teaser': pojezd,
-    /* Galerie: 93 fotek s popisky v jazyce stránky (GALLERY + GALLERY_ALT), lazy — stahují se až při
+    /* Galerie: 92 fotek s popisky v jazyce stránky (GALLERY + GALLERY_ALT), lazy — stahují se až při
        scrollu. Robot bez JS tak čte, co na fotkách je (altán, sauna, pokoje…). */
     'vr-gal': api.blok('vr-gal', lang, () => api.renderGallery()),
     'vr-ratings': api.blok('vr-ratings', lang, () => api.renderRatings()),
