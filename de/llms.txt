@@ -28,12 +28,12 @@ Adresse: Luční 519, 542 24 Svoboda nad Úpou, Tschechien. GPS 50.6254, 15.8136
 
 <!-- VOLNO:START — generiert von tools/gen-jazyky.mjs aus assets/volno.json (2× täglich), nicht von Hand ändern -->
 ## Freie Termine
-Stand: 22. Dezember 2026. Die Liste wird zweimal täglich automatisch aus dem Buchungskalender aktualisiert und nennt nur Zeiträume, in die der Mindestaufenthalt passt. Erstes Datum = Anreise, zweites = Abreise. Den Termin bestätigen wir euch immer persönlich.
+Stand: 23. Dezember 2026. Die Liste wird zweimal täglich automatisch aus dem Buchungskalender aktualisiert und nennt nur Zeiträume, in die der Mindestaufenthalt passt. Erstes Datum = Anreise, zweites = Abreise. Den Termin bestätigen wir euch immer persönlich.
 
 - Weihnachten 2026: ausgebucht
 - Silvester 2026/27: ausgebucht
 - Weihnachten 2027: frei
-- Silvester 2027/28: frei
+- Silvester 2027/28: ausgebucht
 - Weihnachten 2028: frei
 - Silvester 2028/29: frei
 - 10. Januar – 14. Januar 2027 (4 Nächte)
@@ -52,7 +52,8 @@ Stand: 22. Dezember 2026. Die Liste wird zweimal täglich automatisch aus dem Bu
 - 20. Juni – 23. Juni 2027 (3 Nächte)
 - 5. September – 17. September 2027 (12 Nächte)
 - 19. September – 29. Oktober 2027 (40 Nächte)
-- 1. November 2027 – 25. Mai 2028 (206 Nächte)
+- 1. November – 30. Dezember 2027 (59 Nächte)
+- 6. Januar – 25. Mai 2028 (140 Nächte)
 - ab 28. Mai 2028 (der Kalender ist bis 11. Januar 2029 offen)
 <!-- VOLNO:END -->
 
