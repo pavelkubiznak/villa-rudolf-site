@@ -1,5 +1,5 @@
 {
-  "stav": "2026-12-26",
+  "stav": "2026-12-27",
   "horizont": "2029-01-11",
   "okna": [
     {
@@ -102,7 +102,6 @@
   "svatky": [
     {
       "rok": 2026,
-      "vanoce": "obsazeno",
       "silvestr": "obsazeno"
     },
     {
