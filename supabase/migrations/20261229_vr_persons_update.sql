@@ -70,7 +70,8 @@ begin
   if v.birth_date is null then
     return json_build_object('ok', false, 'error', 'birth_required');
   end if;
-  if v.birth_date > current_date or v.birth_date < date '1900-01-01' then
+  -- stejná mez jako v _vr_persons_insert (20261013_vr_persons_birth_limit.sql)
+  if v.birth_date > current_date or v.birth_date < (current_date - interval '110 years')::date then
     return json_build_object('ok', false, 'error', 'birth_invalid');
   end if;
   if v.stay_from > v.stay_to then

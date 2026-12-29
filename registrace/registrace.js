@@ -642,10 +642,12 @@
       sel.appendChild(g2);
       if (cur) sel.value = cur;
     }
+    var resBefore = $('f-rescnt').value;
     build($('f-cit'));
     build($('f-rescnt'));
     if (!$('f-cit').value) $('f-cit').value = 'CZ';
-    if (!$('f-rescnt').value) $('f-rescnt').value = 'CZ';
+    if (editing && !resBefore) $('f-rescnt').value = '';      // při opravě: prázdno = země beze změny
+    else if (!$('f-rescnt').value) $('f-rescnt').value = 'CZ';
   }
 
   function applyLang(l) {
@@ -1052,8 +1054,9 @@
     resetPersonFields(); clearAddress();
     editing = p;
     $('f-first').value = p.first_name; $('f-last').value = p.last_name;
-    $('f-cit').value = p.citizenship; $('f-rescnt').value = p.citizenship;
-    $('f-rescnt').removeAttribute('data-touched');
+    $('f-cit').value = p.citizenship;
+    // uloženou zemi bydliště neznáme (RPC ji nevrací) → prázdno = beze změny, nekopíruje se z občanství
+    $('f-rescnt').value = ''; $('f-rescnt').setAttribute('data-touched', 'true');
     $('f-from').value = p.stay_from; $('f-to').value = p.stay_to;
     updateDocUi(); renderEdit();
     $('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1061,6 +1064,7 @@
   }
   function stopEdit() {
     editing = null;
+    $('f-rescnt').value = currentCit(); $('f-rescnt').removeAttribute('data-touched');
     resetPersonFields(); clearAddress(); setStayDefaults(); clearError(); renderEdit();
   }
 
@@ -1106,7 +1110,7 @@
     if (!birth && !(editing && birthEmpty())) { $('birthWarn').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!street && !editing) { showError(L.errStreet, ['f-street']); $('f-street').focus(); return; }
     if (!editing || zip || town) {
-      if (!/\d/.test(zip) && zipRequired(rescnt)) { showError(L.errZip, ['f-zip']); $('f-zip').focus(); return; }
+      if (!/\d/.test(zip) && zipRequired(rescnt || cit)) { showError(L.errZip, ['f-zip']); $('f-zip').focus(); return; }
       if (!/[^\d\s.,-]/.test(town)) { showError(L.errCity, ['f-city']); $('f-city').focus(); return; }
     }
     if (!from || !to) { showError(L.errStay, [].concat(from ? [] : ['f-from'], to ? [] : ['f-to'])); return; }
@@ -1154,7 +1158,7 @@
     if (editing) {
       fn = 'vr_persons_update';
       payload.p_id = editing.id; delete payload.p_fee_exempt;
-      if (!city && !street) payload.p_res_country = null;      // adresa se nemění → ani země
+      payload.p_res_country = rescnt || null;                  // nevybraná země = beze změny
     }
 
     rpc(fn, payload).then(function (res) {
