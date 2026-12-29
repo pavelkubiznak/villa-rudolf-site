@@ -405,6 +405,12 @@ narození s rokem 2026 (kolečko v telefonu začíná dneškem).
 | Stát bez pravidla nebo „Jiný doklad“: obecná kontrola + zaškrtnutí „opsal(a) jsem přesně“ | ✅ 13. 10. 2026 |
 | Čtečka dokladu foťákem (strojově čitelná zóna, celé v prohlížeči) | 🟡 **prototyp, vypnutý** – vidět je jen s `?ctecka=1`; čte, ale v simulaci jednou přijal špatně přečtené číslo (viz níž) |
 
+**Úpravy 29. 12. 2026 (čekají na schválení a nasazení):** povinné PSČ a město (ukládá se dohromady
+jako „16909 Wittstock“ do `residence_city`), tlačítko „Upravit“ (`vr_persons_update`, prázdné pole =
+beze změny), počítadlo chybějících (`expected` z `vr_persons_list`) a sekce Registrace hostů na TV.
+**Pořadí nasazení:** nejdřív migrace `20261229_vr_persons_update.sql`, teprve potom web. Přehled
+celého projektu je v `villa-rudolf-portal/PLAN.md`.
+
 **Kde co je.** `registrace/doklady.js` = čisté funkce bez DOM (meze data narození, tabulka `RULES`
 se zdrojem u každého státu, kontrolní číslice). `registrace/registrace.js` = formulář a texty
 (cs/en/de/pl). Test: `node tools/test-doklady.mjs` (350 kontrol – úřední vzory z PRADO a ministerstev,

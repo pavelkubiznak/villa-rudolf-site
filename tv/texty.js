@@ -4,7 +4,7 @@
    Prázdný řetězec = karta se nezobrazí (např. návod k zapnutí sauny, dokud ho Pavel nedodá). */
 window.VR_TEXTY = {
   cs: {
-    menu: { home: 'Vítejte', dum: 'Dům', sauna: 'Sauna', bazen: 'Bazén', skibus: 'Skibus', vylety: 'Výlety', pocasi: 'Počasí', okoli: 'Nákupy a pomoc', mobil: 'Do mobilu' },
+    menu: { home: 'Vítejte', registrace: 'Registrace hostů', dum: 'Dům', sauna: 'Sauna', bazen: 'Bazén', skibus: 'Skibus', vylety: 'Výlety', pocasi: 'Počasí', okoli: 'Nákupy a pomoc', mobil: 'Do mobilu' },
     hint: 'Šipkami vybírejte, OK otevře, Zpět vrací.',
     vitejte: 'Vítejte',
     vitejteSub: 'Celá Villa Rudolf je teď jen vaše. Tady najdete vše o domě, sauně, bazénu a výletech po okolí.',
@@ -19,6 +19,15 @@ window.VR_TEXTY = {
     bazenRano: 'Otevírá v 6:00',
     bazenMimo: 'Mimo sezonu',
     bazenMimoV: 'otevíráme v květnu',
+    regTitul: 'Registrace hostů',
+    regSub: 'Zákon nám ukládá zapsat každého hosta včetně dětí. V telefonu to zabere pár minut.',
+    regKroky: [
+      ['mobil', 'Naskenujte QR kód', 'Fotoaparátem telefonu. Otevře se formulář.'],
+      ['lock', 'Zadejte kód od dveří', 'Stejný kód, kterým odemykáte vchod.'],
+      ['kids', 'Zapište celou skupinu', 'Jeden za všechny, nebo každý za sebe. Uvidíte, kolik lidí ještě chybí, a chybu hned opravíte.']
+    ],
+    regQr: 'Naskenujte telefonem', regQrSub: 'villarudolf.com/registrace',
+    regPozn: 'Na televizi se nic nevyplňuje a žádné údaje se tu neukazují.',
     dum: [
       ['clock', 'Příjezd a odjezd', 'Příjezd od 15:00, odjezd do 10:00.'],
       ['moon', 'Noční klid', 'Po 22:00 prosíme o klid kvůli blízkým sousedům. Na zahradě žádné reproduktory a večer žádná hudba. Posezení u ohně do noci je v pořádku.'],
@@ -124,7 +133,7 @@ window.VR_TEXTY = {
   },
 
   de: {
-    menu: { home: 'Willkommen', dum: 'Das Haus', sauna: 'Sauna', bazen: 'Pool', skibus: 'Skibus', vylety: 'Ausflüge', pocasi: 'Wetter', okoli: 'Einkaufen & Hilfe', mobil: 'Aufs Handy' },
+    menu: { home: 'Willkommen', registrace: 'Gäste anmelden', dum: 'Das Haus', sauna: 'Sauna', bazen: 'Pool', skibus: 'Skibus', vylety: 'Ausflüge', pocasi: 'Wetter', okoli: 'Einkaufen & Hilfe', mobil: 'Aufs Handy' },
     hint: 'Mit den Pfeiltasten wählen, OK öffnet, Zurück schließt.',
     vitejte: 'Willkommen',
     vitejteSub: 'Die ganze Villa Rudolf gehört jetzt euch. Hier findet ihr alles zum Haus, zur Sauna, zum Pool und zu Ausflügen in der Umgebung.',
@@ -139,6 +148,15 @@ window.VR_TEXTY = {
     bazenRano: 'Öffnet um 6:00',
     bazenMimo: 'Außerhalb der Saison',
     bazenMimoV: 'wir öffnen im Mai',
+    regTitul: 'Gäste anmelden',
+    regSub: 'Wir müssen gesetzlich jeden Gast eintragen, auch Kinder. Am Handy dauert es nur ein paar Minuten.',
+    regKroky: [
+      ['mobil', 'QR-Code scannen', 'Mit der Handykamera. Das Formular öffnet sich.'],
+      ['lock', 'Türcode eingeben', 'Derselbe Code, mit dem ihr die Haustür öffnet.'],
+      ['kids', 'Die ganze Gruppe eintragen', 'Einer für alle oder jeder für sich. Ihr seht, wie viele noch fehlen, und könnt Fehler gleich korrigieren.']
+    ],
+    regQr: 'Mit dem Handy scannen', regQrSub: 'villarudolf.com/registrace',
+    regPozn: 'Am Fernseher wird nichts ausgefüllt und es werden keine Daten angezeigt.',
     dum: [
       ['clock', 'Anreise und Abreise', 'Anreise ab 15:00, Abreise bis 10:00.'],
       ['moon', 'Nachtruhe', 'Ab 22:00 bitte Ruhe – wir haben nahe Nachbarn. Im Garten keine Lautsprecher und abends keine Musik. Am Feuer bis spät zusammensitzen ist in Ordnung.'],
@@ -244,7 +262,7 @@ window.VR_TEXTY = {
   },
 
   en: {
-    menu: { home: 'Welcome', dum: 'The house', sauna: 'Sauna', bazen: 'Pool', skibus: 'Ski bus', vylety: 'Trips', pocasi: 'Weather', okoli: 'Shops & help', mobil: 'To your phone' },
+    menu: { home: 'Welcome', registrace: 'Guest registration', dum: 'The house', sauna: 'Sauna', bazen: 'Pool', skibus: 'Ski bus', vylety: 'Trips', pocasi: 'Weather', okoli: 'Shops & help', mobil: 'To your phone' },
     hint: 'Use the arrows to choose, OK to open, Back to return.',
     vitejte: 'Welcome',
     vitejteSub: 'The whole of Villa Rudolf is yours now. Here you will find everything about the house, the sauna, the pool and trips nearby.',
@@ -259,6 +277,15 @@ window.VR_TEXTY = {
     bazenRano: 'Opens at 6:00',
     bazenMimo: 'Out of season',
     bazenMimoV: 'we open in May',
+    regTitul: 'Guest registration',
+    regSub: 'By law we have to register every guest, including children. It takes a few minutes on your phone.',
+    regKroky: [
+      ['mobil', 'Scan the QR code', 'With your phone camera. The form opens.'],
+      ['lock', 'Enter the door code', 'The same code you use to unlock the front door.'],
+      ['kids', 'Add the whole group', 'One person for everyone, or each for themselves. You can see how many are still missing and correct mistakes right away.']
+    ],
+    regQr: 'Scan with your phone', regQrSub: 'villarudolf.com/registrace',
+    regPozn: 'Nothing is filled in on the TV and no details are shown here.',
     dum: [
       ['clock', 'Check-in and check-out', 'Check-in from 15:00, check-out by 10:00.'],
       ['moon', 'Quiet hours', 'Please keep it quiet after 22:00 – we have close neighbours. No speakers in the garden and no music in the evening. Sitting and talking by the fire late is fine.'],
@@ -363,7 +390,7 @@ window.VR_TEXTY = {
   },
 
   pl: {
-    menu: { home: 'Witajcie', dum: 'Dom', sauna: 'Sauna', bazen: 'Basen', skibus: 'Skibus', vylety: 'Wycieczki', pocasi: 'Pogoda', okoli: 'Zakupy i pomoc', mobil: 'Na telefon' },
+    menu: { home: 'Witajcie', registrace: 'Rejestracja gości', dum: 'Dom', sauna: 'Sauna', bazen: 'Basen', skibus: 'Skibus', vylety: 'Wycieczki', pocasi: 'Pogoda', okoli: 'Zakupy i pomoc', mobil: 'Na telefon' },
     hint: 'Strzałkami wybierajcie, OK otwiera, Wstecz wraca.',
     vitejte: 'Witajcie',
     vitejteSub: 'Cała Villa Rudolf jest teraz tylko wasza. Tu znajdziecie wszystko o domu, saunie, basenie i wycieczkach w okolicy.',
@@ -378,6 +405,15 @@ window.VR_TEXTY = {
     bazenRano: 'Otwiera o 6:00',
     bazenMimo: 'Poza sezonem',
     bazenMimoV: 'otwieramy w maju',
+    regTitul: 'Rejestracja gości',
+    regSub: 'Prawo wymaga zapisania każdego gościa, także dzieci. Na telefonie zajmie to kilka minut.',
+    regKroky: [
+      ['mobil', 'Zeskanujcie kod QR', 'Aparatem telefonu. Otworzy się formularz.'],
+      ['lock', 'Wpiszcie kod do drzwi', 'Ten sam kod, którym otwieracie wejście.'],
+      ['kids', 'Zapiszcie całą grupę', 'Jedna osoba za wszystkich albo każdy za siebie. Zobaczycie, ilu osób brakuje, i od razu poprawicie błędy.']
+    ],
+    regQr: 'Zeskanujcie telefonem', regQrSub: 'villarudolf.com/registrace',
+    regPozn: 'Na telewizorze nic się nie wypełnia i nie widać tu żadnych danych.',
     dum: [
       ['clock', 'Przyjazd i wyjazd', 'Przyjazd od 15:00, wyjazd do 10:00.'],
       ['moon', 'Cisza nocna', 'Po 22:00 prosimy o ciszę ze względu na bliskich sąsiadów. W ogrodzie bez głośników, wieczorem bez muzyki. Rozmowy przy ognisku do późna są w porządku.'],

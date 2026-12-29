@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  var VERZE = '2026-11-25a';
+  var VERZE = '2026-12-29a';
   var PORTAL = 'https://pavelkubiznak.github.io/villa-rudolf-portal/data/';
   var WEB = 'https://villarudolf.com/';
   /* QR v detailu výletu nevede rovnou na cizí mapu / web, ale přes villarudolf.com/k/ (k/index.html):
@@ -17,7 +17,7 @@
   /* Odkaz na aplikaci pro hosty z jiného repa — dokud je null, dlaždice se neukáže. */
   var APP_URL = null;
   var LANGS = ['cs', 'de', 'en', 'pl'];
-  var SEKCE = ['home', 'dum', 'sauna', 'bazen', 'skibus', 'vylety', 'pocasi', 'okoli', 'mobil'];
+  var SEKCE = ['home', 'registrace', 'dum', 'sauna', 'bazen', 'skibus', 'vylety', 'pocasi', 'okoli', 'mobil'];
   var NECINNOST_MS = 10 * 60 * 1000;   // po 10 min bez ovladače zpět na úvod (další host)
 
   var TX = window.VR_TEXTY, OK = window.VR_OKOLI;
@@ -66,6 +66,7 @@
       if (S.sec !== sec) return;
       pocitej('sekce', sec);
       if (sec === 'mobil') pocitej('qr_zobrazen', 'mobil');   // sekce „Do mobilu“ = dva QR kódy na web
+      if (sec === 'registrace') pocitej('qr_zobrazen', 'registrace');
       if (sec === 'skibus') pocitej('qr_zobrazen', 'skibus'); // QR na jízdní řády a video
     }, POCITAT_PO_MS);
   }
@@ -80,6 +81,7 @@
     pocasi: '<circle cx="9" cy="9" r="3.5"/><path d="M9 2v1.5M2 9h1.5M4 4l1 1M14 4l-1 1"/><path d="M8 20h9a4 4 0 0 0 0-8 5 5 0 0 0-9.5 1.5A3.3 3.3 0 0 0 8 20z"/>',
     okoli: '<path d="M4 6h2l2 10h10l2-7H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
     mobil: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    registrace: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 13l2.5 2.5 4.5-5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     thermo: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 11v6"/>',
@@ -253,6 +255,13 @@
         '<button class="f" data-go="dum">' + ico('moon') + '<b>' + esc(t.klid) + '</b><span>' + esc(t.klidV) + '</span></button>' +
         '</div>' +
         (tipy.length ? '<h2>' + esc(t.dnesSeHodi) + '</h2><div class="grid">' + tipy.map(tripKarta).join('') + '</div>' : '');
+    },
+    /* Registrace hostů: jen QR a návod. Na TV se nic nevyplňuje a žádná jména tu nejsou. */
+    registrace: function (t) {
+      return '<h1>' + esc(t.regTitul) + '</h1><p class="sub">' + esc(t.regSub) + '</p><div class="reg">' +
+        '<button class="f qr">' + qrSvg(WEB + 'registrace/?lang=' + S.lang) + '<b>' + esc(t.regQr) + '</b><span>' + esc(t.regQrSub) + '</span></button>' +
+        '<ol>' + t.regKroky.map(function (k) { return '<li>' + ico(k[0]) + '<div><b>' + esc(k[1]) + '</b><p>' + esc(k[2]) + '</p></div></li>'; }).join('') + '</ol></div>' +
+        '<p class="pozn">' + esc(t.regPozn) + '</p>';
     },
     dum: function (t) { return '<h1>' + esc(t.menu.dum) + '</h1><p class="sub">Villa Rudolf · Luční 519, Svoboda nad Úpou</p>' + karty(t.dum) + riziko(t); },
     sauna: function (t) {

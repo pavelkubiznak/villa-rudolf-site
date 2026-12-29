@@ -28,11 +28,15 @@ const STUB = `<script>
     vr_fridge_open: function (b) { return b.p_code === '12345'
       ? { ok: true, token: 'harness', booking: { arrival: booking.arrival, departure: booking.departure, last_name: 'Vzorový' } }
       : { ok: false, error: 'code_invalid' }; },
-    vr_persons_list: function () { return { ok: true, persons: persons }; },
+    vr_persons_list: function () { return { ok: true, persons: persons, expected: 4 }; },
     vr_persons_add: function (b) { window.__sent.push(b);
       var p = { id: 'p' + (seq++), first_name: b.p_first, last_name: b.p_last, citizenship: b.p_citizenship,
         stay_from: b.p_from, stay_to: b.p_to, doc_filled: !!b.p_doc };
       persons.push(p); return { ok: true, id: p.id, person: p }; },
+    vr_persons_update: function (b) { window.__sent.push(b);
+      var p = persons.filter(function (x) { return x.id === b.p_id; })[0]; if (!p) return { ok: false, error: 'not_found' };
+      p.first_name = b.p_first || p.first_name; p.last_name = b.p_last || p.last_name; p.citizenship = b.p_citizenship || p.citizenship;
+      p.stay_from = b.p_from || p.stay_from; p.stay_to = b.p_to || p.stay_to; return { ok: true, id: p.id }; },
     vr_persons_delete: function (b) { persons = persons.filter(function (p) { return p.id !== b.p_id; }); return { ok: true }; }
   };
   var real = window.fetch;

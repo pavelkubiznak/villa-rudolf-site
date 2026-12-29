@@ -19,6 +19,19 @@
   var T = {
     cs: {
       htmlLang: 'cs',
+      countOf: '{n} z {t}',
+      missing: ['Ještě chybí {n} osoba.', 'Ještě chybí {n} osoby.', 'Ještě chybí {n} osob.'],
+      allIn: 'Všichni jsou zapsaní. Děkujeme!',
+      editLabel: 'Upravit',
+      editTitle: 'Upravit: {name}',
+      editHint: 'Vyplňte jen to, co chcete změnit. Prázdná pole zůstanou beze změny. Uložené datum narození, adresu ani číslo dokladu z bezpečnostních důvodů neukazujeme.',
+      editSave: 'Uložit změny',
+      editCancel: 'Zrušit úpravy',
+      okEdited: 'Změny jsou uložené.',
+      errReported: 'Tato osoba už je nahlášená úřadům, změnit ji můžeme jen my. Napište nám prosím.',
+      fZip: 'PSČ',
+      errZip: 'Vyplňte prosím PSČ.',
+      errCity: 'Vyplňte prosím město.',
       brandBadge: 'Registrace hostů',
       eyebrow: 'Villa Rudolf · Krkonoše',
       title: 'Registrace hostů',
@@ -122,6 +135,19 @@
     },
     en: {
       htmlLang: 'en',
+      countOf: '{n} of {t}',
+      missing: ['{n} person still missing.', '{n} people still missing.', '{n} people still missing.'],
+      allIn: 'Everyone is registered. Thank you!',
+      editLabel: 'Edit',
+      editTitle: 'Edit: {name}',
+      editHint: 'Fill in only what you want to change. Empty fields stay as they are. For security, we do not show the saved date of birth, address or document number.',
+      editSave: 'Save changes',
+      editCancel: 'Cancel editing',
+      okEdited: 'Changes saved.',
+      errReported: 'This person has already been reported to the authorities, so only we can change the details. Please write to us.',
+      fZip: 'Postcode',
+      errZip: 'Please enter the postcode.',
+      errCity: 'Please enter the town or city.',
       brandBadge: 'Guest registration',
       eyebrow: 'Villa Rudolf · Krkonoše, Czechia',
       title: 'Guest registration',
@@ -225,6 +251,19 @@
     },
     de: {
       htmlLang: 'de',
+      countOf: '{n} von {t}',
+      missing: ['Es fehlt noch {n} Person.', 'Es fehlen noch {n} Personen.', 'Es fehlen noch {n} Personen.'],
+      allIn: 'Alle sind eingetragen. Vielen Dank!',
+      editLabel: 'Bearbeiten',
+      editTitle: 'Bearbeiten: {name}',
+      editHint: 'Füllen Sie nur aus, was Sie ändern möchten. Leere Felder bleiben unverändert. Gespeichertes Geburtsdatum, Adresse und Dokumentnummer zeigen wir aus Sicherheitsgründen nicht an.',
+      editSave: 'Änderungen speichern',
+      editCancel: 'Bearbeiten abbrechen',
+      okEdited: 'Die Änderungen sind gespeichert.',
+      errReported: 'Diese Person ist bereits bei den Behörden gemeldet, ändern können die Daten nur noch wir. Bitte schreiben Sie uns.',
+      fZip: 'Postleitzahl',
+      errZip: 'Bitte die Postleitzahl angeben.',
+      errCity: 'Bitte den Wohnort angeben.',
       brandBadge: 'Gästeregistrierung',
       eyebrow: 'Villa Rudolf · Riesengebirge, Tschechien',
       title: 'Gästeregistrierung',
@@ -328,6 +367,19 @@
     },
     pl: {
       htmlLang: 'pl',
+      countOf: '{n} z {t}',
+      missing: ['Brakuje jeszcze {n} osoby.', 'Brakuje jeszcze {n} osób.', 'Brakuje jeszcze {n} osób.'],
+      allIn: 'Wszyscy są zapisani. Dziękujemy!',
+      editLabel: 'Edytuj',
+      editTitle: 'Edycja: {name}',
+      editHint: 'Wypełnij tylko to, co chcesz zmienić. Puste pola pozostaną bez zmian. Ze względów bezpieczeństwa nie pokazujemy zapisanej daty urodzenia, adresu ani numeru dokumentu.',
+      editSave: 'Zapisz zmiany',
+      editCancel: 'Anuluj edycję',
+      okEdited: 'Zmiany zapisane.',
+      errReported: 'Ta osoba została już zgłoszona urzędom, dane możemy zmienić tylko my. Prosimy o wiadomość.',
+      fZip: 'Kod pocztowy',
+      errZip: 'Proszę podać kod pocztowy.',
+      errCity: 'Proszę podać miejscowość.',
       brandBadge: 'Rejestracja gości',
       eyebrow: 'Villa Rudolf · Karkonosze, Czechy',
       title: 'Rejestracja gości',
@@ -477,6 +529,8 @@
     b.setFullYear(b.getFullYear() + 18);
     return b <= a;
   }
+  // země, kde PSČ má každá adresa; jinde se nevynucuje
+  function zipRequired(c) { return ['CZ', 'SK', 'DE', 'AT', 'PL', 'NL', 'BE', 'LU', 'FR', 'DK', 'CH', 'IT', 'GB'].indexOf(c) >= 0; }
   function docRequired(cit) { return cit !== 'CZ' || isAdultAt($('f-birth').value, $('f-from').value); }
   function plural(n, forms) {
     if (n === 1) return forms[0];
@@ -624,6 +678,7 @@
     // submit label (mimo busy stav)
     var sl = $('submit').querySelector('.vp-submit-label');   // ne tlačítko u kódu od dveří
     if (sl && $('submit').getAttribute('data-busy') !== 'true') sl.textContent = L.submit;
+    renderEdit();
     // stay hint podle režimu
     var sh = document.querySelector('[data-i18n="stayHint"]');
     if (sh) sh.textContent = token ? L.stayHint : L.stayHintFridge;
@@ -856,13 +911,13 @@
     e.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function clearError() { var e = $('err'); e.hidden = true; e.textContent = ''; clearInvalid(); }
-  function showOk() { var o = $('okToast'); o.textContent = T[lang].okAdded; o.hidden = false; }
+  function showOk(msg) { var o = $('okToast'); o.textContent = msg || T[lang].okAdded; o.hidden = false; }
 
   function setBusy(on) {
     var btn = $('submit');
     btn.setAttribute('data-busy', String(on));
     btn.disabled = on;
-    btn.querySelector('.vp-submit-label').textContent = on ? T[lang].sending : T[lang].submit;
+    btn.querySelector('.vp-submit-label').textContent = on ? T[lang].sending : (editing ? T[lang].editSave : T[lang].submit);
   }
 
   function mapError(code) {
@@ -880,6 +935,7 @@
       case 'rate_limited': return L.errRate;
       case 'booking_full': return L.errBookingFull;
       case 'token_invalid': case 'token_required': return L.errToken;
+      case 'already_reported': return L.errReported;
       default: return L.errGeneric;
     }
   }
@@ -892,12 +948,14 @@
 
   /* ===================== list ===================== */
   var lastPersons = null;
+  var expected = null;        // kolik lidí je v rezervaci (null = nevíme)
+  var editing = null;         // osoba, kterou host právě opravuje
 
   function loadList() {
     if (!token) return;
     rpc('vr_persons_list', { p_token: token }).then(function (res) {
       var d = res.data || {};
-      if (d.ok === true) { renderList(d.persons || []); return; }
+      if (d.ok === true) { expected = d.expected || null; renderList(d.persons || []); return; }
       // Neplatný / prošlý odkaz: řekni to hned při načtení, ne až po odeslání
       // formuláře. Prázdná hlavička „Zaregistrovaní" by jinak tvrdila, že je vše OK.
       if (d.error === 'token_invalid' || d.error === 'token_required') {
@@ -916,7 +974,16 @@
     var L = T[lang];
     var wrap = $('list');
     wrap.innerHTML = '';
-    $('listCount').textContent = persons.length ? pluralCount(persons.length, L) : '';
+    var chybi = expected ? expected - persons.length : 0;
+    $('listCount').textContent = chybi > 0 ? fill(L.countOf, { n: persons.length, t: expected })
+      : (persons.length ? pluralCount(persons.length, L) : '');
+    var prog = $('listProgress');
+    prog.hidden = !expected;
+    if (expected) {
+      $('listBar').style.width = Math.min(100, Math.round(persons.length / expected * 100)) + '%';
+      $('listMissing').textContent = chybi > 0 ? fill(plural(chybi, L.missing), { n: chybi }) : L.allIn;
+      prog.classList.toggle('done', chybi <= 0);
+    }
     $('listEmpty').hidden = persons.length > 0;
     persons.forEach(function (p) {
       var row = document.createElement('div'); row.className = 'vp-person';
@@ -942,7 +1009,14 @@
       del.type = 'button'; del.className = 'vp-del'; del.setAttribute('aria-label', L.delLabel); del.title = L.delLabel;
       del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
       del.addEventListener('click', function () { deletePerson(p.id, del); });
-      row.appendChild(flag); row.appendChild(main); row.appendChild(del);
+      row.appendChild(flag); row.appendChild(main);
+      if (!p.reported) {          // nahlášenou osobu server změnit ani smazat nedovolí
+        var ed = document.createElement('button');
+        ed.type = 'button'; ed.className = 'vp-edit'; ed.textContent = L.editLabel;
+        ed.setAttribute('aria-label', L.editLabel + ': ' + nm.textContent);
+        ed.addEventListener('click', function () { startEdit(p); });
+        row.appendChild(ed); row.appendChild(del);
+      }
       wrap.appendChild(row);
     });
   }
@@ -952,9 +1026,42 @@
     btn.disabled = true;
     rpc('vr_persons_delete', { p_token: token, p_id: id }).then(function (res) {
       var d = res.data || {};
-      if (d.ok === true) { loadList(); }
+      if (d.ok === true) { if (editing && editing.id === id) stopEdit(); loadList(); }
       else { btn.disabled = false; showError(mapError(d.error)); }
     }).catch(function () { btn.disabled = false; showError(T[lang].errGeneric); });
+  }
+
+  /* ===================== úprava osoby ===================== */
+  // Uložené datum narození, adresa a číslo dokladu se do prohlížeče nevrací (skupina by si
+  // je viděla navzájem). Prázdné pole proto znamená „beze změny“.
+  function renderEdit() {
+    var L = T[lang];
+    $('formTitle').textContent = editing
+      ? fill(L.editTitle, { name: (editing.first_name + ' ' + editing.last_name).trim() }) : L.formTitle;
+    $('editHint').textContent = L.editHint; $('editHint').hidden = !editing;
+    $('editCancel').textContent = L.editCancel; $('editCancel').hidden = !editing;
+    $('ztpRow').hidden = !!editing; $('addHint').hidden = !!editing;
+    $('form').classList.toggle('is-edit', !!editing);
+    if ($('submit').getAttribute('data-busy') !== 'true') {
+      $('submit').querySelector('.vp-submit-label').textContent = editing ? L.editSave : L.submit;
+    }
+  }
+  function clearAddress() { $('f-street').value = ''; $('f-zip').value = ''; $('f-city').value = ''; }
+  function startEdit(p) {
+    clearError(); $('okToast').hidden = true;
+    resetPersonFields(); clearAddress();
+    editing = p;
+    $('f-first').value = p.first_name; $('f-last').value = p.last_name;
+    $('f-cit').value = p.citizenship; $('f-rescnt').value = p.citizenship;
+    $('f-rescnt').removeAttribute('data-touched');
+    $('f-from').value = p.stay_from; $('f-to').value = p.stay_to;
+    updateDocUi(); renderEdit();
+    $('formSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('f-first').focus({ preventScroll: true });
+  }
+  function stopEdit() {
+    editing = null;
+    resetPersonFields(); clearAddress(); setStayDefaults(); clearError(); renderEdit();
   }
 
   /* ===================== submit ===================== */
@@ -985,7 +1092,9 @@
     var last = $('f-last').value.trim();
     var cit = currentCit();
     var doc = $('f-doc').value.trim();
-    var city = $('f-city').value.trim();
+    var town = $('f-city').value.trim();
+    var zip = $('f-zip').value.trim();
+    var city = (zip + ' ' + town).trim();        // do evidence jde „16909 Wittstock“
     var rescnt = ($('f-rescnt').value || '').toUpperCase();
     var from = $('f-from').value;
     var to = $('f-to').value;
@@ -993,16 +1102,21 @@
     if (!first) { showError(L.errFirst, ['f-first']); return; }
     if (!last) { showError(L.errLast, ['f-last']); return; }
     // datum narození: hláška (i dotaz na miminko) se ukáže přímo u pole
-    var birth = validateBirth(false);
-    if (!birth) { $('birthWarn').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    if (!street) { showError(L.errStreet, ['f-street']); $('f-street').focus(); return; }
+    var birth = editing && birthEmpty() ? null : validateBirth(false);
+    if (!birth && !(editing && birthEmpty())) { $('birthWarn').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!street && !editing) { showError(L.errStreet, ['f-street']); $('f-street').focus(); return; }
+    if (!editing || zip || town) {
+      if (!/\d/.test(zip) && zipRequired(rescnt)) { showError(L.errZip, ['f-zip']); $('f-zip').focus(); return; }
+      if (!/[^\d\s.,-]/.test(town)) { showError(L.errCity, ['f-city']); $('f-city').focus(); return; }
+    }
     if (!from || !to) { showError(L.errStay, [].concat(from ? [] : ['f-from'], to ? [] : ['f-to'])); return; }
     if (to < from) { showError(L.errDates, ['f-to']); return; }
 
     // --- validace dokladu (pravidla podle státu a druhu: doklady.js) ---
     hideDocErr();
     var dc = D.checkDoc(doc, cit, dtype || 'ID');
-    var docMsg = dc.code === 'empty'
+    var keepDoc = !!editing && dc.code === 'empty' && editing.doc_filled && cit === editing.citizenship;
+    var docMsg = keepDoc ? null : dc.code === 'empty'
       ? (docRequired(cit) ? (cit !== 'CZ' ? L.errDocRequired : L.errDocAdult) : null)
       : docMessage(dc);
     if (docMsg) {
@@ -1037,12 +1151,22 @@
     };
     var fn = 'vr_persons_add_by_date';
     if (token) { payload.p_token = token; fn = 'vr_persons_add'; }
+    if (editing) {
+      fn = 'vr_persons_update';
+      payload.p_id = editing.id; delete payload.p_fee_exempt;
+      if (!city && !street) payload.p_res_country = null;      // adresa se nemění → ani země
+    }
 
     rpc(fn, payload).then(function (res) {
       var d = res.data || {};
       setBusy(false);
       if (d.ok === true) {
         docConfirmed = false;
+        if (editing) {
+          stopEdit(); loadList(); showOk(L.okEdited);
+          $('listSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         if (token) {
           // optimisticky přidej + refetch
           if (d.person) { renderList((lastPersons || []).concat([d.person])); }
@@ -1205,6 +1329,9 @@
 
     $('form').addEventListener('submit', submit);
     $('codeForm').addEventListener('submit', submitCode);
+    // bez opuštění pole: kontrola dokladu by posunula stránku a klepnutí by minulo tlačítko
+    $('editCancel').addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    $('editCancel').addEventListener('click', stopEdit);
     // pole označené aria-invalid se odznačí, jakmile do něj uživatel sáhne
     ['input', 'change'].forEach(function (evName) {
       $('form').addEventListener(evName, function (ev) {
