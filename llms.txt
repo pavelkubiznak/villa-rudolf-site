@@ -28,10 +28,9 @@ Adresa: Luční 519, 542 24 Svoboda nad Úpou, Česko. GPS 50.6254, 15.8136.
 
 <!-- VOLNO:START — generuje tools/gen-jazyky.mjs z assets/volno.json (2× denně), ručně neupravovat -->
 ## Volné termíny
-Stav k 31. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezervačního kalendáře; uvádí jen termíny, do kterých se vejde minimální pobyt. První datum je příjezd, druhé odjezd. Termín vždy potvrzujeme osobně.
+Stav k 1. ledna 2027. Seznam se obnovuje automaticky dvakrát denně z rezervačního kalendáře; uvádí jen termíny, do kterých se vejde minimální pobyt. První datum je příjezd, druhé odjezd. Termín vždy potvrzujeme osobně.
 
-- Silvestr 2026/27: obsazeno
-- Vánoce 2027: volno
+- Vánoce 2027: obsazeno
 - Silvestr 2027/28: obsazeno
 - Vánoce 2028: volno
 - Silvestr 2028/29: volno
@@ -51,15 +50,14 @@ Stav k 31. prosince 2026. Seznam se obnovuje automaticky dvakrát denně z rezer
 - 20. června – 23. června 2027 (3 noci)
 - 5. září – 17. září 2027 (12 nocí)
 - 19. září – 29. října 2027 (40 nocí)
-- 1. listopadu – 30. prosince 2027 (59 nocí)
+- 1. listopadu – 22. prosince 2027 (51 nocí)
 - 6. ledna – 25. května 2028 (140 nocí)
 - 28. května 2028 a dál (kalendář je otevřený do 11. ledna 2029)
 
 ## Free dates
-As of 31 December 2026. The list updates automatically twice a day from the booking calendar and only shows dates long enough for the minimum stay. First date = arrival, second = departure. We always confirm your dates personally.
+As of 1 January 2027. The list updates automatically twice a day from the booking calendar and only shows dates long enough for the minimum stay. First date = arrival, second = departure. We always confirm your dates personally.
 
-- New Year’s Eve 2026/27: booked
-- Christmas 2027: free
+- Christmas 2027: booked
 - New Year’s Eve 2027/28: booked
 - Christmas 2028: free
 - New Year’s Eve 2028/29: free
@@ -79,7 +77,7 @@ As of 31 December 2026. The list updates automatically twice a day from the book
 - 20 June – 23 June 2027 (3 nights)
 - 5 September – 17 September 2027 (12 nights)
 - 19 September – 29 October 2027 (40 nights)
-- 1 November – 30 December 2027 (59 nights)
+- 1 November – 22 December 2027 (51 nights)
 - 6 January – 25 May 2028 (140 nights)
 - from 28 May 2028 onwards (the calendar is open until 11 January 2029)
 <!-- VOLNO:END -->
