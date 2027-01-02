@@ -236,3 +236,21 @@ html.vp-scan-open{overflow:hidden}
 .vp-scan-close{font-family:'Archivo',sans-serif;font-size:14.5px;font-weight:700;color:#10150f;background:var(--vp-ember);
   border:0;border-radius:3px;padding:14px 20px;cursor:pointer;width:100%;max-width:340px}
 .vp-scan-priv{margin:0;font-size:11.5px;line-height:1.5;text-align:center;color:var(--vp-dim);max-width:44ch}
+
+/* počítadlo skupiny */
+.vp-prog{margin:8px 0 12px}
+.vp-prog-bar{height:8px;border-radius:99px;overflow:hidden;background:color-mix(in oklab,currentColor,transparent 86%)}
+.vp-prog-bar i{display:block;height:100%;width:0;border-radius:99px;background:#E9B949;transition:width .3s}
+.vp-prog.done .vp-prog-bar i{background:#4f9d69}
+.vp-prog p{margin:6px 0 0;font-size:14px}
+/* úprava osoby */
+.vp-edit{flex:none;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid color-mix(in oklab,currentColor,transparent 70%);
+  background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vp-edit:hover{border-color:currentColor}
+.vp-edithint{margin:0 0 14px;font-size:14px;line-height:1.5}
+.vp-cancel{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.vp-cancel[hidden],.vp-check[hidden]{display:none}
+.is-edit .vp-lbl em{display:none}
+.vp-row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+.vp-row3>:last-child{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.vp-prog-bar i{transition:none}}

@@ -209,3 +209,12 @@ h2 { font-size: .9rem; letter-spacing: .16em; text-transform: uppercase; color: 
 .sbbod b { font-size: 1.3rem; }
 .sbbod p { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--text-2); }
 .sbqrs { margin-top: 1.6rem; grid-template-columns: repeat(2, 14rem); }
+
+/* Registrace hostů */
+.reg { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 2.4rem; align-items: center; margin: 1.2rem 0 0 .35rem; }
+.reg .qr { padding: 1.3rem; }
+.reg ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.reg li { display: flex; gap: 1.2rem; align-items: flex-start; }
+.reg li svg { width: 2.6rem; height: 2.6rem; flex: none; color: var(--zluta); }
+.reg li b { display: block; font-size: 1.5rem; line-height: 1.25; }
+.reg li p { margin: .25rem 0 0; font-size: 1.1rem; line-height: 1.45; }

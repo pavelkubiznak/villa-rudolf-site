@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#0E1311">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E1311'/%3E%3Cpath d='M4 25 L12.5 9 L17.5 18 L20.5 12.5 L28 25 Z' fill='%23D68A4C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="registrace.css?v=6">
+<link rel="stylesheet" href="registrace.css?v=7">
 </head>
 <body>
 <div class="vp-root">
@@ -73,13 +73,18 @@
           <h2 class="vp-h2" data-i18n="listTitle">Zaregistrovaní</h2>
           <span class="vp-count" id="listCount"></span>
         </div>
+        <div class="vp-prog" id="listProgress" hidden>
+          <div class="vp-prog-bar" aria-hidden="true"><i id="listBar"></i></div>
+          <p id="listMissing" role="status"></p>
+        </div>
         <div class="vp-list" id="list" aria-live="polite"></div>
         <p class="vp-list-empty" id="listEmpty" data-i18n="listEmpty" hidden>Zatím nikdo. Přidejte první osobu níže.</p>
       </section>
 
       <!-- ===== FORMULÁŘ přidání osoby ===== -->
       <section class="vp-form-sec" id="formSection" hidden>
-        <h2 class="vp-h2" data-i18n="formTitle">Přidat osobu</h2>
+        <h2 class="vp-h2" id="formTitle">Přidat osobu</h2>
+        <p class="vp-edithint" id="editHint" hidden></p>
 
         <form class="vp-form" id="form" novalidate autocomplete="off">
           <!-- honeypot -->
@@ -184,10 +189,14 @@
             <input type="text" id="f-street" autocomplete="off" maxlength="150" required>
           </label>
 
-          <div class="vp-row2">
+          <div class="vp-row3">
             <label class="vp-field">
-              <span class="vp-lbl" data-i18n="fResCity">Bydliště – město</span>
-              <input type="text" id="f-city" autocomplete="off" maxlength="120">
+              <span class="vp-lbl"><span data-i18n="fZip">PSČ</span> <em>*</em></span>
+              <input type="text" id="f-zip" autocomplete="off" maxlength="12">
+            </label>
+            <label class="vp-field">
+              <span class="vp-lbl"><span data-i18n="fResCity">Bydliště – město</span> <em>*</em></span>
+              <input type="text" id="f-city" autocomplete="off" maxlength="105" required>
             </label>
             <label class="vp-field">
               <span class="vp-lbl" data-i18n="fResCountry">Bydliště – země</span>
@@ -210,7 +219,7 @@
             <span class="vp-hint" data-i18n="stayHint">Předvyplněno termínem pobytu — upravte, pokud přijíždíte nebo odjíždíte jindy.</span>
           </div>
 
-          <label class="vp-check">
+          <label class="vp-check" id="ztpRow">
             <input type="checkbox" id="f-ztp">
             <span><span data-i18n="fZtp">Osvobození od poplatku: …</span><span class="vp-hint" data-i18n="ztpHint">Průkaz si můžeme vyžádat k nahlédnutí.</span></span>
           </label>
@@ -222,7 +231,8 @@
             <span class="vp-spin" aria-hidden="true"></span>
           </button>
           <p class="vp-ok" id="okToast" role="status" hidden></p>
-          <p class="vp-addhint" data-i18n="addHint">Po přidání zůstane formulář otevřený — rovnou zadejte další osobu.</p>
+          <button type="button" class="vp-cancel" id="editCancel" hidden>Zrušit úpravy</button>
+          <p class="vp-addhint" id="addHint" data-i18n="addHint">Po přidání zůstane formulář otevřený — rovnou zadejte další osobu.</p>
         </form>
       </section>
 
@@ -247,7 +257,7 @@
   </div>
 </div>
 <script src="doklady.js?v=1" defer></script>
-<script src="registrace.js?v=7" defer></script>
+<script src="registrace.js?v=9" defer></script>
 <!-- Umami analytics (self-hosted, cookieless). data-exclude-search: v URL je
      hostovský token ?t=…, do analytiky smí jen cesta bez parametrů. -->
 <script defer src="https://178-104-207-97.sslip.io/script.js" data-website-id="e7532123-5434-44e1-a7ef-6c5d18bed939" data-exclude-search="true"></script>
